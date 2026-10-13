@@ -1,5 +1,7 @@
 package com.example.ipnotifier
 
+import com.example.ipnotifier.geo.IpGeoInfo
+
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -12,6 +14,16 @@ object IpMonitorRepository {
 
     fun setStatus(status: IpStatus, errorMessage: String? = null) {
         _state.update { it.copy(status = status, errorMessage = errorMessage) }
+    }
+
+    fun setServiceRunning(running: Boolean) {
+        _state.update { current ->
+            if (running) {
+                current.copy(isServiceRunning = true, status = IpStatus.Monitoring, errorMessage = null)
+            } else {
+                current.copy(isServiceRunning = false, status = IpStatus.Idle)
+            }
+        }
     }
 
     fun setNoNetwork() {
@@ -47,6 +59,13 @@ object IpMonitorRepository {
                 errorMessage = null,
                 delivery = delivery,
             )
+        }
+    }
+
+    fun setGeo(ip: String, geo: IpGeoInfo) {
+        _state.update { current ->
+            val relevantIps = setOfNotNull(current.currentIp, current.previousIp, ip)
+            current.copy(geoByIp = (current.geoByIp + (ip to geo)).filterKeys { it in relevantIps })
         }
     }
 

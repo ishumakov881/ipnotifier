@@ -13,3 +13,7 @@
 .externalNativeBuild
 .cxx
 local.properties
+*.log
+#/app/keystore/keystore.properties
+#/app/keystore/*.jks
+.idea

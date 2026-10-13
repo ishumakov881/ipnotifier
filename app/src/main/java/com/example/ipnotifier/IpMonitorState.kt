@@ -1,5 +1,7 @@
 package com.example.ipnotifier
 
+import com.example.ipnotifier.geo.IpGeoInfo
+
 enum class IpStatus {
     Idle,
     Fetching,
@@ -19,6 +21,7 @@ enum class DeliveryStatus {
 data class IpDeliveryState(
     val lastSeenIp: String? = null,
     val lastDeliveredIp: String? = null,
+    val lastDeliveredMillis: Long? = null,
     val observationGeneration: Long = 0,
     val lastDeliveredGeneration: Long = 0,
     val isDelivering: Boolean = false,
@@ -32,9 +35,11 @@ data class IpMonitorState(
     val currentIp: String? = null,
     val previousIp: String? = null,
     val status: IpStatus = IpStatus.Idle,
+    val isServiceRunning: Boolean = false,
     val lastUpdatedMillis: Long? = null,
     val ipChanged: Boolean = false,
     val changeReason: String? = null,
     val errorMessage: String? = null,
     val delivery: IpDeliveryState = IpDeliveryState(),
+    val geoByIp: Map<String, IpGeoInfo> = emptyMap(),
 )
