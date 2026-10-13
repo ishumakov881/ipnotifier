@@ -18,6 +18,11 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        val defaultMailAddress = providers.gradleProperty("default.mail.address")
+            .orElse(providers.provider { "" })
+            .get()
+        buildConfigField("String", "DEFAULT_MAIL_ADDRESS", "\"$defaultMailAddress\"")
     }
 
     buildTypes {

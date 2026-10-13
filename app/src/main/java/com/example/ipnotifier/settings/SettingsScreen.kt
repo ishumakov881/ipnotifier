@@ -1,5 +1,6 @@
 package com.example.ipnotifier.settings
 
+import com.example.ipnotifier.BuildConfig
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -220,7 +221,7 @@ fun SettingsScreen(
                         label = "Логин",
                         value = settings.username,
                         onValueChange = { settings = settings.copy(username = it) },
-                        placeholder = "jakez007@yandex.ru",
+                        placeholder = BuildConfig.DEFAULT_MAIL_ADDRESS,
                         keyboardType = KeyboardType.Email,
                     )
                     PasswordSettingsTextField(
@@ -232,7 +233,7 @@ fun SettingsScreen(
                         label = "От (From)",
                         value = settings.fromAddress,
                         onValueChange = { settings = settings.copy(fromAddress = it) },
-                        placeholder = "jakez007@yandex.ru",
+                        placeholder = BuildConfig.DEFAULT_MAIL_ADDRESS,
                         keyboardType = KeyboardType.Email,
                     )
                     SettingsTextField(
