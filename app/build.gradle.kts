@@ -35,6 +35,8 @@ android {
         val defaultMailAddress = providers.gradleProperty("default.mail.address")
             .orElse(providers.provider { "" })
             .get()
+            .trim()
+            .removeSurrounding("\"")
         buildConfigField("String", "DEFAULT_MAIL_ADDRESS", "\"$defaultMailAddress\"")
     }
 
